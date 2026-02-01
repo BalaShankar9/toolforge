@@ -1,4 +1,4 @@
-module github.com/Balshankar9/toolforge/tools/mac-hardening-check
+module github.com/BalaShankar9/toolforge/tools/mac-hardening-check
 
 go 1.22
 

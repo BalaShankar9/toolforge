@@ -41,7 +41,7 @@ func NewTool(p NewToolParams) (string, error) {
 		}
 	}
 
-	modulePath := fmt.Sprintf("github.com/Balshankar9/toolforge/tools/%s", name)
+	modulePath := fmt.Sprintf("github.com/BalaShankar9/toolforge/tools/%s", name)
 
 	files := map[string]string{
 		filepath.Join(toolDir, "go.mod"):                      goMod(modulePath),
@@ -80,7 +80,7 @@ func makefile(name string) string {
 }
 
 func mainGo(name string) string {
-	return fmt.Sprintf("package main\n\nimport (\n\t\"log\"\n\n\ttea \"github.com/charmbracelet/bubbletea\"\n\t\"github.com/Balshankar9/toolforge/tools/%s/internal/app\"\n)\n\nfunc main() {\n\tp := tea.NewProgram(app.New())\n\tif _, err := p.Run(); err != nil {\n\t\tlog.Fatal(err)\n\t}\n}\n", name)
+	return fmt.Sprintf("package main\n\nimport (\n\t\"log\"\n\n\ttea \"github.com/charmbracelet/bubbletea\"\n\t\"github.com/BalaShankar9/toolforge/tools/%s/internal/app\"\n)\n\nfunc main() {\n\tp := tea.NewProgram(app.New())\n\tif _, err := p.Run(); err != nil {\n\t\tlog.Fatal(err)\n\t}\n}\n", name)
 }
 
 func modelGo(name string) string {

@@ -3,7 +3,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/Balshankar9/toolforge/internal/scaffold"
+	"github.com/BalaShankar9/toolforge/internal/scaffold"
 	"github.com/spf13/cobra"
 )
 

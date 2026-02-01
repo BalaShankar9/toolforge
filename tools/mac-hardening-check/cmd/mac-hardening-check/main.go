@@ -4,7 +4,7 @@ import (
 	"log"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/Balshankar9/toolforge/tools/mac-hardening-check/internal/app"
+	"github.com/BalaShankar9/toolforge/tools/mac-hardening-check/internal/app"
 )
 
 func main() {
