@@ -21,4 +21,5 @@ func init() {
 	rootCmd.AddCommand(newCmd)
 	rootCmd.AddCommand(buildCmd)
 	rootCmd.AddCommand(ideasCmd)
+	rootCmd.AddCommand(publishCmd)
 }
