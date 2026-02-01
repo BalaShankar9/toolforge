@@ -1,0 +1,5 @@
+{
+  "name": "mac-hardening-check",
+  "type": "tui",
+  "stack": "go+bubbletea"
+}
