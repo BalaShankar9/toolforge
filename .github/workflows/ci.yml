@@ -1,0 +1,29 @@
+name: ToolForge checks
+on:
+  push:
+    paths: ['toolforge/**', '.github/workflows/ci.yml']
+  pull_request:
+    paths: ['toolforge/**', '.github/workflows/ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: toolforge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: toolforge/go.mod
+          cache-dependency-path: toolforge/go.sum
+      - run: go test ./...
+      - run: go vet ./...
+      - run: go build -o bin/toolforge .
+      - name: Generate and build in a portable workspace
+        run: |
+          workspace="$(mktemp -d)"
+          ./bin/toolforge new example-tool --root "$workspace"
+          ./bin/toolforge build example-tool --root "$workspace"
+          test -x "$workspace/tools/example-tool/dist/example-tool"

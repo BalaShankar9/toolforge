@@ -17,19 +17,19 @@ var newCmd = &cobra.Command{
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		name := args[0]
+		root, err := workspaceRoot(baseDir)
+		if err != nil {
+			return err
+		}
 		out, err := scaffold.NewTool(scaffold.NewToolParams{
-			RootDir: baseDir,
+			RootDir: root,
 			Name:    name,
 		})
 		if err != nil {
 			return err
 		}
 		fmt.Printf("Created: %s\n", out)
-		fmt.Printf("Next: toolforge build %s\n", name)
+		fmt.Printf("Next: toolforge build %s --root %q\n", name, root)
 		return nil
 	},
-}
-
-func init() {
-	newCmd.Flags().StringVar(&baseDir, "root", "/Users/balabollineni/ToolForge", "Root folder to store generated tools")
 }

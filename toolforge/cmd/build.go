@@ -14,7 +14,10 @@ var buildCmd = &cobra.Command{
 	Short: "Build one tool (or all tools) into its dist/ folder",
 	Args:  cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		root := "/Users/balabollineni/ToolForge"
+		root, err := workspaceRoot(baseDir)
+		if err != nil {
+			return err
+		}
 		all, _ := cmd.Flags().GetBool("all")
 		if all {
 			toolsDir := filepath.Join(root, "tools")
@@ -45,6 +48,9 @@ func init() {
 }
 
 func buildOne(root, name string) error {
+	if err := validateToolName(name); err != nil {
+		return err
+	}
 	toolDir := filepath.Join(root, "tools", name)
 	cmds := []*exec.Cmd{
 		exec.Command("go", "mod", "tidy"),

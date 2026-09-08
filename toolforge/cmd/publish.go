@@ -21,9 +21,13 @@ var publishCmd = &cobra.Command{
 	Short: "Commit + push generated tool changes to GitHub (with safety confirmation)",
 	Args:  cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		root := repoRootDir
-		if root == "" {
-			root = "/Users/balabollineni/ToolForge"
+		override := repoRootDir
+		if override == "" {
+			override = baseDir
+		}
+		root, err := workspaceRoot(override)
+		if err != nil {
+			return err
 		}
 
 		var targets []string
@@ -87,7 +91,7 @@ var publishCmd = &cobra.Command{
 
 func init() {
 	publishCmd.Flags().BoolVar(&publishAll, "all", false, "Publish all tools")
-	publishCmd.Flags().StringVar(&repoRootDir, "repo", "", "Repo root (default /Users/balabollineni/ToolForge)")
+	publishCmd.Flags().StringVar(&repoRootDir, "repo", "", "Repo root (overrides --root)")
 	publishCmd.Flags().BoolVar(&noConfirm, "yes", false, "Do not prompt before pushing")
 }
 

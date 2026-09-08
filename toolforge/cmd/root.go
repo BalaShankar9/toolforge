@@ -18,6 +18,7 @@ func Execute() {
 }
 
 func init() {
+	rootCmd.PersistentFlags().StringVar(&baseDir, "root", "", "Workspace root (default: enclosing ToolForge checkout or current directory)")
 	rootCmd.AddCommand(newCmd)
 	rootCmd.AddCommand(buildCmd)
 	rootCmd.AddCommand(ideasCmd)
